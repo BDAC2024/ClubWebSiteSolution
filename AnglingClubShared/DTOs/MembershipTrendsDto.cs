@@ -13,9 +13,14 @@ namespace AnglingClubShared.DTOs
         int Renewed,
         int DidNotRenew,
         int FirstRecordedMembers,
-        int ReturnedAfterGap)
+        int ReturnedAfterGap,
+        int RejoinedLater = 0)
     {
         public int NetChange => Members - PreviousMembers;
         public decimal? ChurnRate => PreviousMembers == 0 ? null : (decimal)DidNotRenew / PreviousMembers;
+
+        public decimal? TotalChurnRate => PreviousMembers == 0
+            ? null
+            : (decimal)(FirstRecordedMembers + (IsProvisional ? 0 : RejoinedLater) - DidNotRenew) / PreviousMembers;
     }
 }

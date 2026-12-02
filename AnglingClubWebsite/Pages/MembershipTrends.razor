@@ -29,7 +29,7 @@ else if (_report.Comparisons.Count == 0)
 }
 else
 {
-    <p>Churn is the share of the previous season’s members with no recorded renewal in the following season.</p>
+    <p>Leaver rate measures non-renewals against the previous season’s membership. Total churn offsets leavers by first-time members and, for completed seasons, by leavers who later rejoined.</p>
 
     <div class="membership-trends-table">
         <table class="table">
@@ -42,7 +42,8 @@ else
                     <th scope="col">Renewed</th>
                     <th scope="col">Did not renew</th>
                     <th scope="col">New</th>
-                    <th scope="col">Churn rate</th>
+                    <th scope="col">Leaver rate</th>
+                    <th scope="col">Total churn</th>
                     <th scope="col">Returned after a gap</th>
                     <th scope="col">Net change</th>
                 </tr>
@@ -64,6 +65,7 @@ else
                         <td>@comparison.DidNotRenew</td>
                         <td>@comparison.FirstRecordedMembers</td>
                         <td>@(comparison.ChurnRate?.ToString("P1") ?? "—")</td>
+                        <td>@(comparison.TotalChurnRate?.ToString("P1") ?? "—")</td>
                         <td>@comparison.ReturnedAfterGap</td>
                         <td>@comparison.NetChange.ToString("+0;-0;0")</td>
                     </tr>
@@ -74,7 +76,7 @@ else
 
     @if (_report.Comparisons.Any(comparison => comparison.IsProvisional))
     {
-        <p>Current-season figures are provisional. Churn can change as more renewals are recorded.</p>
+        <p>Current-season figures are provisional and can change as more memberships are recorded.</p>
     }
 
     <h4>Non-renewal exports</h4>

@@ -36,10 +36,12 @@ namespace AnglingClubWebServices.Services
 
             var returned = joined.Count(member => member.SeasonsActive.Any(season => season != Season.Unknown && season < previous));
 
+            var rejoinedLater = lapsed.Count(member => member.SeasonsActive.Any(season => season > current));
+
             var summary = new MembershipSeasonComparisonDto(
                 previous, current, asOfDate <= DateOnly.FromDateTime(current.SeasonEnds()),
                 previousMembers.Length, currentMembers.Length, previousMembers.Length - lapsed.Length, lapsed.Length,
-                joined.Length - returned, returned);
+                joined.Length - returned, returned, rejoinedLater);
 
             return (summary, lapsed);
         }
