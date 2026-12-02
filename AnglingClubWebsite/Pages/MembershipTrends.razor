@@ -127,9 +127,9 @@ else
     {
         try
         {
-            if (!(await AuthenticationService.GetCurrentUser()).Developer)
+            if (!(await AuthenticationService.GetCurrentUser()).MembershipSecretary)
             {
-                _loadError = "Only the developer can access Membership Trends.";
+                _loadError = "Only the Membership Secretary can access Membership Trends.";
                 return;
             }
 

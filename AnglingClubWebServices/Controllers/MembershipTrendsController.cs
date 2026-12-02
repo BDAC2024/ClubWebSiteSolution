@@ -1,6 +1,6 @@
+using AnglingClubShared.DTOs;
 using AnglingClubShared.Enums;
 using AnglingClubShared.Extensions;
-using AnglingClubShared.DTOs;
 using AnglingClubWebServices.Interfaces;
 using AnglingClubWebServices.Services;
 using Microsoft.AspNetCore.Http;
@@ -31,7 +31,7 @@ namespace AnglingClubWebServices.Controllers
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            if (!IsDeveloper())
+            if (!CurrentUser.MembershipSecretary)
             {
                 return StatusCode(StatusCodes.Status403Forbidden);
             }
@@ -48,7 +48,7 @@ namespace AnglingClubWebServices.Controllers
         [HttpGet("{season:int}/non-renewals")]
         public async Task<IActionResult> ExportNonRenewals(Season season)
         {
-            if (!IsDeveloper())
+            if (!CurrentUser.MembershipSecretary)
             {
                 return StatusCode(StatusCodes.Status403Forbidden);
             }
